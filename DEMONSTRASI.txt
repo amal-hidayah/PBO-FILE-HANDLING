@@ -1,0 +1,136 @@
+DEMONSTRASI PROGRAM - FILE HANDLING PRAKTIKUM 11
+================================================
+
+1. CSVReader - Reading CSV Files
+   ================================
+   Command: java -cp src CSVReader
+   
+   Output:
+   -------
+   NIM, NAMA, UMUR, PRODI
+   01 , Andri , 21 , TI
+   02 , Bebeb , 22 , TI
+   03 , Cica , 21 , TE
+   04 , Dedi , 22 , TE
+   
+   Jumlah baris data dalam students.csv: 4
+   
+   Explanation:
+   - Program membaca file students.csv
+   - Menampilkan setiap baris data dengan format terpisah
+   - Menghitung dan menampilkan jumlah total baris data (tidak termasuk header)
+
+2. CSVWriter - Writing CSV Files with User Input
+   ================================================
+   Command: java -cp src CSVWriter
+   
+   Example Interaction:
+   -------------------
+   Masukkan data siswa (ketik 'selesai' untuk berhenti):
+   NIM: 05
+   NAMA: Eka
+   UMUR: 20
+   PRODI: TI
+   Data berhasil ditambahkan!
+   
+   NIM: 06
+   NAMA: Fai
+   UMUR: 22
+   PRODI: TE
+   Data berhasil ditambahkan!
+   
+   NIM: selesai
+   File data\new_students.csv berhasil dibuat!
+   
+   Output File (new_students.csv):
+   --------------------------------
+   NIM,NAMA,UMUR,PRODI
+   05,Eka,20,TI
+   06,Fai,22,TE
+   
+   Explanation:
+   - Program meminta input data siswa dari pengguna
+   - Menggunakan Scanner untuk membaca input
+   - Menulis data ke file new_students.csv
+   - Pengguna dapat menambahkan multiple records hingga mengetik 'selesai'
+
+3. FileMerge - Merging Text Files
+   ===============================
+   Command: java -cp src FileMerge
+   
+   Input Files:
+   - file1.txt
+   - file2.txt
+   
+   Output:
+   -------
+   File berhasil digabungkan ke data\merge.txt
+   
+   Result (merge.txt):
+   -------------------
+   Ini adalah baris pertama dari file1.txt
+   Ini adalah baris kedua dari file1.txt
+   Ini adalah baris ketiga dari file1.txt
+   Ini adalah baris pertama dari file2.txt
+   Ini adalah baris kedua dari file2.txt
+   Ini adalah baris ketiga dari file2.txt
+   
+   Explanation:
+   - Program membaca file1.txt dan file2.txt secara berurutan
+   - Menggabungkan isi kedua file ke merge.txt
+   - Mempertahankan urutan dan struktur baris
+
+4. CSVCopier - Copying CSV Files
+   ==============================
+   Command: java -cp src CSVCopier
+   
+   Source: students.csv
+   Destination: students_copy.csv
+   
+   Output:
+   -------
+   File data\students.csv berhasil disalin ke data\students_copy.csv
+   
+   Result:
+   -------
+   Source (students.csv):          Destination (students_copy.csv):
+   NIM,NAMA,UMUR,PRODI             NIM,NAMA,UMUR,PRODI
+   01,Andri,21,TI                  01,Andri,21,TI
+   02,Bebeb,22,TI                  02,Bebeb,22,TI
+   03,Cica,21,TE                   03,Cica,21,TE
+   04,Dedi,22,TE                   04,Dedi,22,TE
+   
+   Explanation:
+   - Program membaca seluruh isi students.csv
+   - Menyalin ke file baru students_copy.csv
+   - Menjaga integritas data 100%
+
+Konsep File Handling yang Digunakan:
+====================================
+
+1. BufferedReader:
+   - Membaca file teks secara efisien
+   - Metode: readLine() untuk membaca per baris
+
+2. BufferedWriter:
+   - Menulis ke file teks secara efisien
+   - Metode: write(), newLine()
+
+3. FileReader & FileWriter:
+   - Membuka koneksi ke file
+   - Digunakan sebagai wrapper untuk BufferedReader/Writer
+
+4. Scanner:
+   - Membaca input dari pengguna (System.in)
+   - Metode: nextLine() untuk input string
+
+5. Try-with-resources (AutoCloseable):
+   - Otomatis menutup resources
+   - Mencegah memory leak
+   - Syntax: try (resource) { ... }
+
+6. Exception Handling:
+   - IOException untuk error file operations
+   - Try-catch untuk menangani exceptions
+   - printStackTrace() untuk debugging
+
